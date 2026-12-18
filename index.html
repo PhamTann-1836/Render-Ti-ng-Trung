@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Luyện Trắc Nghiệm Trung Văn Học Phần I</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --primary-hover: #1d4ed8;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    .hanzi {
+      font-family: "PingFang SC", "Microsoft YaHei", "SimSun", sans-serif;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    header h1 { font-size: 1.45rem; font-weight: 700; margin-bottom: 4px; }
+    header p { font-size: 0.9rem; opacity: 0.9; }
+
+    .container {
+      max-width: 860px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      background: var(--card);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #e2e8f0; }
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .control-panel {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    select { background: white; color: var(--text); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: white;
+      color: var(--text);
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .q-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .word-bank {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      max-width: 420px;
+      margin: 8px 0 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.12s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+    .opt-btn.correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: var(--success);
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .selected .opt-letter { background: var(--primary); color: white; }
+    .correct .opt-letter { background: var(--success); color: white; }
+    .wrong .opt-letter { background: var(--danger); color: white; }
+
+    .exp-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--primary);
+      font-size: 0.92rem;
+      color: #334155;
+      display: none;
+    }
+    .exp-box.show { display: block; }
+
+    .result-banner {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      text-align: center;
+      display: none;
+    }
+    .result-banner.show { display: block; }
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    .vocab-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .vocab-card h3 {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #f1f5f9; font-weight: 700; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ÔN LUYỆN TRUNG VĂN HỌC PHẦN I</h1>
+  <p>Ngân hàng 150 câu trắc nghiệm chuẩn form thi (Bài 2 – Bài 18) & Từ vựng trọng tâm</p>
+</header>
+
+<div class="container">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('exam')">📝 Làm Đề Thi (30 Câu)</button>
+    <button class="tab-btn" onclick="switchTab('practice')">⚡ Luyện Nhanh Từng Câu</button>
+    <button class="tab-btn" onclick="switchTab('vocab')">📚 Kho Từ Vựng Logic</button>
+  </div>
+
+  <!-- TAB 1: EXAM MODE -->
+  <div id="tab-exam">
+    <div class="control-panel">
+      <div class="control-group">
+        <label for="testSelect"><strong>Chọn đề:</strong></label>
+        <select id="testSelect" onchange="loadExam()">
+          <option value="1">Đề số 1 (Bài 2 – Bài 8 & Tổng hợp)</option>
+          <option value="2">Đề số 2 (Bài 9 – Bài 12 & Tổng hợp)</option>
+          <option value="3">Đề số 3 (Bài 13 – Bài 15 & Tổng hợp)</option>
+          <option value="4">Đề số 4 (Bài 17 – Bài 18 & Tổng hợp)</option>
+          <option value="5">Đề số 5 (Đề Tổng Hợp Toàn Diện)</option>
+          <option value="random">🎲 Trộn ngẫu nhiên 30 câu</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button class="btn btn-outline" onclick="loadExam()">🔄 Làm lại đề</button>
+        <button class="btn btn-primary" onclick="submitExam()">✅ Nộp bài & Chấm điểm</button>
+      </div>
+    </div>
+
+    <div class="sticky-bar">
+      <div>Tiến độ: <span class="badge" id="progressBadge">0 / 30</span></div>
+      <div>Thời gian: <span class="badge" id="timerBadge">00:00</span></div>
+    </div>
+
+    <div id="resultBanner" class="result-banner">
+      <h3>KẾT QUẢ BÀI LÀM</h3>
+      <div class="score-big" id="scoreText">0 / 30 (0 điểm)</div>
+      <p id="scoreComment" style="margin-bottom: 12px; color: var(--muted);"></p>
+      <div class="control-group" style="justify-content: center;">
+        <button class="btn btn-danger" id="retryWrongBtn" onclick="retryWrongOnly()">🔁 Làm lại các câu sai</button>
+        <button class="btn btn-outline" onclick="loadExam()">Làm lại toàn bộ đề</button>
+      </div>
+    </div>
+
+    <div id="examContainer"></div>
+  </div>
+
+  <!-- TAB 2: INSTANT PRACTICE MODE -->
+  <div id="tab-practice" class="hidden">
+    <div class="control-panel">
+      <div class="control-group">
+        <label for="partSelect"><strong>Dạng bài:</strong></label>
+        <select id="partSelect" onchange="loadPractice()">
+          <option value="all">Tất cả 150 câu (Trộn ngẫu nhiên)</option>
+          <option value="1">Phần I: Chọn phiên âm đúng (25 câu)</option>
+          <option value="2">Phần II: Chọn chữ Hán đúng (25 câu)</option>
+          <option value="3">Phần III: Điền từ vào ô trống (25 câu)</option>
+          <option value="4">Phần IV: Chọn câu đúng ngữ pháp (25 câu)</option>
+          <option value="5">Phần V: Chọn câu trả lời đúng (25 câu)</option>
+          <option value="6">Phần VI: Đọc hiểu (25 câu)</option>
+        </select>
+      </div>
+      <button class="btn btn-outline" onclick="loadPractice()">🔀 Đảo thứ tự câu</button>
+    </div>
+    <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">
+      * Chế độ luyện nhanh: Bấm chọn đáp án sẽ hiện ngay kết quả đúng/sai và giải thích bên dưới.
+    </p>
+    <div id="practiceContainer"></div>
+  </div>
+
+  <!-- TAB 3: VOCABULARY -->
+  <div id="tab-vocab" class="hidden">
+    <div class="control-panel">
+      <input type="text" id="vocabSearch" placeholder="🔍 Tìm chữ Hán, Pinyin hoặc nghĩa tiếng Việt..."
+             oninput="renderVocab()" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.95rem;">
+    </div>
+    <div id="vocabContainer"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+  let currentExamQuestions = [];
+  let userAnswers = {};
+  let isSubmitted = false;
+  let timerInterval = null;
+  let secondsElapsed = 0;
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active',
+        (tabName === 'exam' && i === 0) ||
+        (tabName === 'practice' && i === 1) ||
+        (tabName === 'vocab' && i === 2)
+      );
+    });
+    document.getElementById('tab-exam').classList.toggle('hidden', tabName !== 'exam');
+    document.getElementById('tab-practice').classList.toggle('hidden', tabName !== 'practice');
+    document.getElementById('tab-vocab').classList.toggle('hidden', tabName !== 'vocab');
+
+    if (tabName === 'practice' && document.getElementById('practiceContainer').innerHTML === '') {
+      loadPractice();
+    }
+    if (tabName === 'vocab' && document.getElementById('vocabContainer').innerHTML === '') {
+      renderVocab();
+    }
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    secondsElapsed = 0;
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      secondsElapsed++;
+      updateTimerDisplay();
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const m = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+    const s = String(secondsElapsed % 60).padStart(2, '0');
+    document.getElementById('timerBadge').textContent = `${m}:${s}`;
+  }
+
+  function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function loadExam(customList = null) {
+    isSubmitted = false;
+    userAnswers = {};
+    document.getElementById('resultBanner').classList.remove('show');
+
+    if (customList) {
+      currentExamQuestions = customList;
+    } else {
+      const val = document.getElementById('testSelect').value;
+      if (val === 'random') {
+        currentExamQuestions = shuffle(QUESTIONS_DATA).slice(0, 30);
+      } else {
+        const testNum = parseInt(val, 10);
+        currentExamQuestions = QUESTIONS_DATA.filter(q => q.test === testNum);
+      }
+    }
+
+    renderExamQuestions();
+    updateProgress();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderExamQuestions() {
+    const container = document.getElementById('examContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    container.innerHTML = currentExamQuestions.map((item, idx) => {
+      const bankHtml = item.bank
+        ? `<div class="word-bank hanzi">${item.bank.map(w => `<div>${w}</div>`).join('')}</div>`
+        : '';
+      const optsHtml = item.opts.map((opt, oIdx) => `
+        <button class="opt-btn hanzi" id="exam-opt-${idx}-${oIdx}" onclick="selectExamOption(${idx}, ${oIdx})">
+          <span class="opt-letter">${letters[oIdx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      return `
+        <div class="q-card" id="exam-card-${idx}">
+          <div class="q-meta">
+            <span>Câu ${idx + 1} • ${item.partName}</span>
+            <span>Đề ${item.test}</span>
+          </div>
+          ${bankHtml}
+          <div class="q-text hanzi">${item.q}</div>
+          <div class="options-grid">${optsHtml}</div>
+          <div class="exp-box" id="exam-exp-${idx}">
+            <strong>💡 Giải thích:</strong> ${item.exp}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function selectExamOption(qIdx, oIdx) {
+    if (isSubmitted) return;
+    userAnswers[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById(`exam-opt-${qIdx}-${i}`);
+      btn.classList.toggle('selected', i === oIdx);
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const answeredCount = Object.keys(userAnswers).length;
+    document.getElementById('progressBadge').textContent = `${answeredCount} / ${currentExamQuestions.length}`;
+  }
+
+  function submitExam() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(timerInterval);
+
+    let correctCount = 0;
+    currentExamQuestions.forEach((item, idx) => {
+      const chosen = userAnswers[idx];
+      const isRight = chosen === item.ans;
+      if (isRight) correctCount++;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`exam-opt-${idx}-${i}`);
+        btn.disabled = true;
+        btn.classList.remove('selected');
+        if (i === item.ans) btn.classList.add('correct');
+        if (chosen !== undefined && i === chosen && chosen !== item.ans) {
+          btn.classList.add('wrong');
+        }
+      }
+      document.getElementById(`exam-exp-${idx}`).classList.add('show');
+    });
+
+    const total = currentExamQuestions.length;
+    const score10 = ((correctCount / total) * 10).toFixed(1);
+    document.getElementById('scoreText').textContent = `${correctCount} / ${total} câu (${score10} điểm)`;
+    document.getElementById('scoreComment').textContent =
+      correctCount === total ? "Xuất sắc! Bạn đã nắm chắc 100% kiến thức phần này." :
+      correctCount >= total * 0.8 ? "Rất tốt! Xem lại vài câu sai bên dưới để đạt điểm tối đa nhé." :
+      "Cố lên! Hãy bấm 'Làm lại các câu sai' để ghi nhớ kỹ hơn.";
+
+    const retryBtn = document.getElementById('retryWrongBtn');
+    retryBtn.style.display = correctCount < total ? 'inline-block' : 'none';
+
+    document.getElementById('resultBanner').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function retryWrongOnly() {
+    const wrongList = currentExamQuestions.filter((item, idx) => userAnswers[idx] !== item.ans);
+    if (wrongList.length > 0) {
+      loadExam(wrongList);
+    }
+  }
+
+  // Practice Mode
+  function loadPractice() {
+    const partVal = document.getElementById('partSelect').value;
+    let list = partVal === 'all'
+      ? shuffle(QUESTIONS_DATA)
+      : shuffle(QUESTIONS_DATA.filter(q => q.part === parseInt(partVal, 10)));
+
+    const container = document.getElementById('practiceContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    container.innerHTML = list.map((item, idx) => {
+      const bankHtml = item.bank
+        ? `<div class="word-bank hanzi">${item.bank.map(w => `<div>${w}</div>`).join('')}</div>`
+        : '';
+      const optsHtml = item.opts.map((opt, oIdx) => `
+        <button class="opt-btn hanzi" id="prac-opt-${idx}-${oIdx}" onclick="checkPractice(${idx}, ${oIdx}, ${item.ans})">
+          <span class="opt-letter">${letters[oIdx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      return `
+        <div class="q-card">
+          <div class="q-meta">
+            <span>Câu ${idx + 1} / ${list.length} • ${item.partName}</span>
+            <span>Đề ${item.test}</span>
+          </div>
+          ${bankHtml}
+          <div class="q-text hanzi">${item.q}</div>
+          <div class="options-grid">${optsHtml}</div>
+          <div class="exp-box" id="prac-exp-${idx}">
+            <strong>💡 Giải thích:</strong> ${item.exp}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function checkPractice(idx, chosen, ans) {
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById(`prac-opt-${idx}-${i}`);
+      btn.disabled = true;
+      if (i === ans) btn.classList.add('correct');
+      if (i === chosen && chosen !== ans) btn.classList.add('wrong');
+    }
+    document.getElementById(`prac-exp-${idx}`).classList.add('show');
+  }
+
+  // Vocabulary Mode
+  function renderVocab() {
+    const keyword = document.getElementById('vocabSearch').value.trim().toLowerCase();
+    const container = document.getElementById('vocabContainer');
+    container.innerHTML = VOCAB_GROUPS.map(group => {
+      const filtered = group.items.filter(row =>
+        row.some(col => col.toLowerCase().includes(keyword))
+      );
+      if (filtered.length === 0) return '';
+      return `
+        <div class="vocab-card">
+          <h3>${group.title}</h3>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 32%;">Chữ Hán</th>
+                <th style="width: 30%;">Pinyin</th>
+                <th>Nghĩa tiếng Việt</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(r => `
+                <tr>
+                  <td class="hanzi" style="font-size: 1.05rem; font-weight: 600;">${r[0]}</td>
+                  <td><em>${r[1]}</em></td>
+                  <td>${r[2]}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Init
+  loadExam();
+</script>
+</body>
+</html>

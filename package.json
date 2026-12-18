@@ -1,0 +1,15 @@
+{
+  "name": "trung-van-hoc-phan-1-quiz",
+  "version": "1.0.0",
+  "description": "Web ôn luyện trắc nghiệm Trung văn học phần I (Bài 2 - Bài 18)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
