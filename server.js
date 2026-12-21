@@ -17,9 +17,6 @@ app.use((req, res) => {
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SECRET_KEY;
-
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 const jwtSecret = process.env.JWT_SECRET;
 let supabase = null;
 let questionBank = [];
