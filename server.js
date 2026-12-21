@@ -10,6 +10,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(express.json({ limit: '100kb' }));
 
+// Tự động chuyển toàn bộ website cũ sang website mới
+app.use((req, res) => {
+  res.redirect(302, 'https://trung-van-quiz-worker.dnew8d.workers.dev/');
+});
+
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_SECRET_KEY;
+
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 const jwtSecret = process.env.JWT_SECRET;
